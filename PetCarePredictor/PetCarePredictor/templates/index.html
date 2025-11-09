@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="phone-container">
+
+    <!-- Screen 1: Welcome -->
+    <section class="screen" id="screen1">
+        <div class="header">PetCare Predictor</div>
+        <img src="{{ url_for('static', filename='images/default_pet.jpg') }}" class="screen-img" alt="Welcome Pet">
+        <button type="button" onclick="nextScreen(2)" style="width: 100%;">Get Started</button>
+    </section>
+
+    <!-- Screen 2: Pet Details -->
+    <section class="screen" id="screen2">
+        <div class="header">PetCare Predictor</div>
+        <img src="{{ url_for('static', filename='images/default_pet.jpg') }}" class="screen-img" alt="Pet Image">
+        <h2>Pet Details</h2>
+        <form id="petForm">
+            <label>Name: <input type="text" id="petName" required></label>
+            <label>Age: <input type="number" id="petAge" required></label>
+            <label>Breed: <input type="text" id="petBreed" required></label>
+            <label>Habits: <input type="text" id="petHabits"></label>
+            <label>Food: <input type="text" id="petFood"></label>
+            <label>Sleep: <input type="text" id="petSleep"></label>
+            <label>Disease: <input type="text" id="petDisease"></label>
+        </form>
+        <div class="button-row">
+            <button type="button" onclick="prevScreen(1)">Back</button>
+            <button type="button" onclick="nextScreen(3)">Next</button>
+        </div>
+    </section>
+
+    <!-- Screen 3: Upload & Recommendation -->
+    <section class="screen" id="screen3">
+        <div class="header">PetCare Predictor</div>
+        <img src="{{ url_for('static', filename='images/default_pet.jpg') }}" class="screen-img" alt="Pet Image">
+        <h2>Upload & Recommendation</h2>
+        <input type="file" id="petImage" accept="image/*"><br><br>
+        <label><input type="checkbox" name="rec" value="Diet"> Diet Advice</label>
+        <label><input type="checkbox" name="rec" value="Exercise"> Exercise Tips</label>
+        <label><input type="checkbox" name="rec" value="Medical"> Medical Tips</label>
+        <div class="button-row">
+            <button type="button" onclick="prevScreen(2)">Back</button>
+            <button type="button" onclick="submitPetInfo()">Submit</button>
+        </div>
+    </section>
+
+    <!-- Screen 4: General Advice -->
+    <section class="screen" id="screen4">
+        <div class="header">PetCare Predictor</div>
+        <img src="{{ url_for('static', filename='images/default_pet.jpg') }}" class="screen-img" alt="Pet Image">
+        <h2>General Advice</h2>
+        <div class="advice-box" id="generalAdvice"></div>
+        <div class="button-row">
+            <button type="button" onclick="prevScreen(3)">Back</button>
+            <button type="button" onclick="nextScreen(5)">View Advice</button>
+        </div>
+    </section>
+
+    <!-- Screen 5: Advice Suggestions -->
+    <section class="screen" id="screen5">
+        <div class="header">PetCare Predictor</div>
+        <img src="{{ url_for('static', filename='images/default_pet.jpg') }}" class="screen-img" alt="Pet Image">
+        <h2>Advice Suggestions</h2>
+        <div class="advice-box" id="adviceSuggestions"></div>
+        <div class="button-row">
+            <button type="button" onclick="prevScreen(4)">Back</button>
+            <button type="button" onclick="nextScreen(6)">Final Advice</button>
+        </div>
+    </section>
+
+    <!-- Screen 6: Final Advice + Quotes -->
+    <section class="screen" id="screen6">
+        <div class="header">PetCare Predictor</div>
+        <img src="{{ url_for('static', filename='images/default_pet.jpg') }}" class="screen-img" alt="Pet Image">
+        <h2>All Advice & Quotes</h2>
+        <div class="advice-box" id="finalAdvice"></div>
+        <div class="button-row">
+            <button type="button" onclick="prevScreen(5)">Back</button>
+            <button type="button" onclick="savePrediction()">Save Prediction</button>
+        </div>
+        <h3>Thank You!</h3>
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
